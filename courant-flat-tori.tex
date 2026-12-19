@@ -1,0 +1,399 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tint}{RGB}{225,236,243}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdfauthor={Daniel Duncan},pdftitle={Courant-sharp eigenvalues on square flat tori}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\textcolor{accent}{Courant-sharp eigenvalues on square flat tori}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{19 December 2026\\[4pt]\small\doi{10.5281/zenodo.25402777}}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the flat torus with all periods $2\pi$, only 0 and 1 are
+Courant-sharp in each dimension at least two. I prove the result
+from dimension four on. Translation by half a period in every
+coordinate separates the spectrum according to the parity of the
+energy. In six dimensions Jacobi's formula for the number of
+representations by six squares puts the smaller of the two counts
+on the required side at every energy above one. The inequality
+persists on adding a coordinate. In dimensions four and five an
+averaged Dirichlet cutoff leaves a short calculation with integers.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Nodal domains, flat tori, sums of squares, Courant's theorem.
+
+\section{Introduction}
+
+On a circle every frequency gives equality in Courant's theorem.
+Put two such circles together and all but the first two levels
+lose it. Adding further circles never restores the equality.
+
+Give $\T^d=(\R/2\pi\Z)^d$ its product metric. List the eigenvalues
+of $-\Delta$ in increasing order with multiplicity, starting at
+one. Write $n_d(N)$ for the first index of $N$ and $\nu(u)$
+for the number of connected components of $\{u\ne0\}$. Courant's
+bound is $\nu(u)\le n_d(N)$ for every real eigenfunction at $N$,
+since $u$ may be placed first at its level. Call $N$ Courant-sharp
+if some $u$ gives equality.
+
+L\'ena proved the result for $d=2$ and $3$
+\cite[Theorem 1]{two}, \cite[Theorem 2]{three}. On his unit tori
+the first positive eigenvalue $4\pi^2$ occupies indices $2$ through
+$2d+1$. It becomes 1 here. In dimension three he used a simultaneous
+half-period translation to dispose of the level that becomes 2.
+In dimensions six and higher that translation
+disposes of the whole problem.
+
+\begin{theorem}
+For every integer $d\ge4$ the Courant-sharp eigenvalues of
+$\T^d$ are exactly $0$ and $1$.
+\end{theorem}
+
+One might expect the low dimensions to be the easiest. Consider
+the energy 2. There are $2d+1$ states below it, of which only the
+constant has even energy. Counting in the even space gives a bound
+of four domains in every dimension. In the full space the index
+to be reached is $2d+2$. There is already a saving on the
+two-dimensional torus, and it grows with $d$.
+
+At another energy the favourable parity can be the wrong one.
+I first ask how often this happens. The question involves just
+the numbers of lattice points on successive spheres. Once the
+answer is known in one dimension for all the spheres at once,
+there is a short way of passing to the next dimension.
+
+\section{Counting the two parities}
+
+The constants and $\cos x_1$ give equality at the first two levels. For the converse
+write
+\[
+ \Theta(z)=\sum_{m\in\Z} z^{m^2},\qquad
+ p_d(k)=[z^k]\Theta(z)^d,\qquad
+ n_d(N)=1+\sum_{0\le k<N}p_d(k).
+\]
+Signs and order both count. For instance $p_d(1)=2d$ and
+$p_d(2)=4\binom d2$.
+The exponentials with frequencies of squared length $k$ form a
+complex basis, and the real dimension is the same. Translation by
+$(\pi,\ldots,\pi)$ acts on this space by $(-1)^k$, since $m^2\equiv m$
+modulo two. Write $n_\sigma(N)$ for the first index in the sector of
+sign $\sigma=(-1)^N$.
+
+\begin{lemma}
+Every eigenfunction of energy $N$ has at most $2n_\sigma(N)$ nodal
+domains.
+\end{lemma}
+\begin{proof}
+L\'ena states the bound in dimension three
+\cite[Theorem 14 and Remark 16]{three}. The count works in every dimension.
+Call the translation $\tau$. A positive domain of an odd function
+goes to a negative domain, and the two together make an orbit.
+For an even function the image has the same sign. It may be the
+original domain.
+
+For each orbit keep $u$ on its union and give it value zero
+elsewhere. This keeps the sign under $\tau$. Cutting off at the
+nodal set gives an $H^1$ function. Indeed $u$ is smooth and in
+a small coordinate ball a segment leaving a domain meets a zero.
+The Lipschitz bound for $u$ therefore holds for the restriction
+too. Its weak gradient agrees with $\nabla u$ in the retained
+domains and vanishes almost everywhere outside them. Testing
+the weak equation against each restriction gives Rayleigh quotient $N$
+for every nonzero linear combination. If there were more than
+$n_\sigma(N)$ orbits, omit one and take a nonzero combination orthogonal
+to all earlier states in the sector. Its Fourier expansion then contains
+only frequencies of energy $N$. Such a trigonometric polynomial cannot
+vanish on the omitted open set. Each orbit has size at most two.
+\end{proof}
+
+In particular a domain of an even function which comes back to itself costs
+one place in the even spectrum all by itself. For the present
+argument I can afford to count it twice.
+
+\section{An alternating sum of six-square counts}
+Define $S_d(0)=0$ and, for $N\ge1$,
+\[
+ S_d(N)=\sum_{j=1}^N(-1)^{j-1}p_d(N-j)
+       =n_d(N)-2n_\sigma(N)+1 .
+\]
+In the sum over earlier levels, each term of the other parity
+counts once and each term of the same parity counts minus once.
+The last term, from the constants, is often the easiest one to lose.
+In a gap take both indices to mean one plus the corresponding
+number of earlier states. Thus $S_d$ is defined at every integer. It suffices to prove $S_d(N)>1$. The extra unit matters,
+since $S_d(1)=1$ in every dimension. We have
+\[
+ \sum_{N\ge0}S_d(N)z^N=\frac{z}{1+z}\Theta(z)^d .
+\]
+Consequently a proof for all $N\ge2$ in one fixed dimension propagates to
+every larger dimension. Indeed the new sequence is the convolution of the old one with
+the one-dimensional square counts. Here $S_d(0)=0$, $S_d(1)=1$, and $\Theta$ has nonnegative coefficients and constant
+term one.
+
+For example, separating off the last coordinate gives
+\[
+ S_{d+1}(N)=S_d(N)+2\sum_{1\le h\le\sqrt N}S_d(N-h^2).
+\]
+A lower bound at a single $N$ would tell us little about the
+right side. A lower bound at all the earlier integers, including
+those in gaps, does just what is needed.
+
+It remains to find a dimension in which to start. Five is too
+soon. Expanding through degree 32 by \eqref{rec} gives $S_5(33)=-9$.
+With six squares the divisor formula has a term of fixed sign
+after the alternating sum is taken.
+
+Let $\chi$ be the real character modulo four, zero at even integers and
+alternately $1,-1$ on the positive odd integers. Jacobi's formula
+\cite[Definition 2.2 and Theorem 3.8]{maier} reads, for $k>0$,
+\[
+ p_6(k)=\sum_{ab=k}a^2\bigl(16\chi(b)-4\chi(a)\bigr).
+\]
+All divisor sums here use positive factors. Set $M=N-1$. In the first
+term $b$ is odd, in the second $a$ is odd. Hence
+\[
+ (-1)^M S_6(M+1)=1+
+ 16\sum_{b\le M}\chi(b)\sum_{a\le M/b}(-1)^a a^2
+ -4\sum_{b\le M}(-1)^b\sum_{a\le M/b}\chi(a)a^2 .
+\]
+The first inner sum through $q$ equals $(-1)^q q(q+1)/2$. After
+restoring the factor $(-1)^M$, its $b=1$ contribution is $8M(M+1)$.
+The remaining terms of this sum cost at most
+\[
+ 8M^2(\pi^2/8-1)+8M H_M,\qquad H_M=\sum_{b=1}^M 1/b .
+\]
+To see the two costs separately put $q=\lfloor M/b\rfloor$.
+Bound the quadratic part by $8M^2\sum_{b>1,\ b\ {\rm odd}}b^{-2}$.
+For the linear part one may include even $b$ and $b=1$ as well.
+The restriction to odd divisors in the quadratic part is worth
+keeping.
+
+For the other inner sum, pair the first $h$ odd squares with alternating
+signs. Their sum is $-2h^2$ for even $h$ and $2h^2-1$ for odd $h$.
+Here $2h\le M/b+1$. Including the factor four, the cost is at most
+$2M^2\zeta(2)+4M H_M+2M$. In fact the bound for each $b$ is
+$8h^2\le2(M/b+1)^2$. The coefficient left on $M^2$ after both
+subtractions is
+\[
+ 8-8(\pi^2/8-1)-2\zeta(2)=16-4\pi^2/3 .
+\]
+Using $\pi^2<10$, $H_M\le1+\log M$ and allowing either sign
+for the contribution of the constant gives
+\[
+ S_6(M+1)>\tfrac83 M^2+6M-12M(1+\log M)-1 .
+\]
+Divided by $M$, the right side increases for $M\ge20$ and exceeds
+$11$ at $20$ by $\log20<3$.
+
+For the few smaller indices use $S_d(k+1)=p_d(k)-S_d(k)$.
+Starting with $p_0(0)=1$ and $p_0(k)=0$ for $k>0$, each new row is
+\begin{equation}\label{rec}
+ p_{d+1}(k)=p_d(k)+2\sum_{1\le m\le\sqrt k}p_d(k-m^2).
+\end{equation}
+For $2\le N\le20$ this gives the following values of $S_6(N)$ in order.
+\[
+\begin{gathered}
+11,\ 49,\ 111,\ 141,\ 171,\ 373,\ 587,\ 433,\ 443,\ 1117,\\
+1283,\ 797,\ 1243,\ 2021,\ 2139,\ 1953,\ 1527,\ 2853,\ 4347 .
+\end{gathered}
+\]
+This proves the theorem in all dimensions $d\ge6$.
+
+\section{Averaging a cutoff}
+Let $\omega_d$ be the unit ball volume and $j$ the first positive zero
+of $J_{d/2-1}$. An eigenfunction on a torus need not vanish on the faces of a
+fundamental cell. One could try to cut the torus where the function
+is small. I use all the cuts and average the extra energy.
+
+For a fundamental cell $C$ of a lattice torus let
+$\lambda_1(C)$ denote the bottom of its Dirichlet spectrum.
+\begin{lemma}
+Let $C$ be a bounded open fundamental cell up to null sets.
+For a nonzero real $u\in H^1$ on the torus put
+$v=|\{x:u(x)\ne0\}|$, using volume on the torus. Then
+\[
+ \frac{\int |\nabla u|^2}{\int u^2}+\lambda_1(C)
+ \ \ge\ j^2(\omega_d/v)^{2/d}.
+\]
+\end{lemma}
+\begin{proof}
+For $0\ne\phi\in C_c^\infty(C)$ put $w_t(x)=\phi(x)u(x+t)$ and extend it
+by zero to $\R^d$. Almost every torus point has just one representative
+in $C+t$. The nonzero set of $w_t$ thus has volume at most $v$.
+Euclidean Faber--Krahn in its functional form, by spherical decreasing
+rearrangement, gives
+\[
+ \int|\nabla w_t|^2\ge j^2(\omega_d/v)^{2/d}\int w_t^2 .
+\]
+Write $V$ for the volume of the torus. Average the two integrals
+over $t$ with Haar probability. For each fixed $x$ the average
+of $u(x+t)^2$ is $\|u\|_2^2/V$. In the gradient square the two
+terms in which the derivative falls on different factors have
+mean zero, since $\int u\nabla u=0$ by periodicity and approximation.
+Thus, with unnormalized volume in the norms,
+\begin{align*}
+ V\,\mathbb E_t\|w_t\|_2^2&=\|\phi\|_2^2\|u\|_2^2,\\
+ V\,\mathbb E_t\|\nabla w_t\|_2^2
+ &=\|\nabla\phi\|_2^2\|u\|_2^2+\|\phi\|_2^2\|\nabla u\|_2^2 .
+\end{align*}
+The first line is positive even if a particular cut misses the
+nonzero set altogether. Divide the averaged inequality by the
+first line and take the infimum over $\phi$.
+
+\end{proof}
+
+On $\T^d$ use $C=(-\pi,\pi)^d$, whose ground state
+$\prod_i\cos(x_i/2)$ has energy $d/4$. Each nodal restriction has
+Rayleigh quotient $N$. If its domain has volume $v_i$, the lemma
+requires $v_i\ge\omega_d j^d/(N+d/4)^{d/2}$. All these volumes must
+fit in the one torus. Hence
+\[
+ \nu(u)\le\frac{(2\pi)^d}{\omega_d j^d}(N+d/4)^{d/2}.
+\]
+To compare this with the first index, count only the lattice
+points we are certain to have. Round each coordinate to the
+nearest integer. The move has length at most $\sqrt d/2$, so for
+$N>d/4$ the open ball of radius $\sqrt N-\sqrt d/2$ is covered
+by unit cubes centred at points of squared norm strictly less
+than $N$. There are $n_d(N)-1$ such cubes. The
+$d$th root of the ratio of this nodal bound to the ball volume is
+\begin{equation}\label{ratio}
+ r_d\frac{\sqrt{N+d/4}}{\sqrt N-\sqrt d/2},
+ \qquad r_d=\frac{2\Gamma(1+d/2)^{2/d}}{j}.
+\end{equation}
+
+\section{Dimensions four and five}
+In these dimensions $j>15/4$ and $j>17/4$, respectively. Here are
+rational checks. For $\alpha=d/2-1$ the function $\sqrt x J_\alpha(x)$
+solves $v''+(1-(\alpha^2-1/4)/x^2)v=0$. Integration against $v$
+between consecutive zeros, including the initial interval from zero,
+gives
+\[
+ \int |v'|^2=\int v^2-(\alpha^2-1/4)\int v^2/x^2<\int v^2,
+\]
+since $\alpha\ge1$. The endpoint term vanishes by the
+leading power $x^{\alpha+1/2}$. Each gap exceeds $\pi$ by the interval
+Poincar\'e inequality. Both test points lie below the second positive zero.
+
+Normalize $x^{-\alpha}J_\alpha(x)$ to have value one at zero.
+Starting from $t_0=1$, its power series terms obey
+\[
+ t_i=-\frac{x^2 t_{i-1}}{2i(2i+d-2)}.
+\]
+At the indicated points the sums through $t_5$ are respectively
+\[
+ \frac{2368506197}{137438953472},\qquad
+ \frac{6906576976511}{181375126732800}.
+\]
+The alternating tails start positive and decrease in magnitude. Both
+values of the function are positive. Simplicity of the zeros now proves
+the two lower bounds.
+
+It follows that $r_d<13/17$ in both dimensions. For $d=5$ one may use
+$\Gamma(7/2)=15\sqrt\pi/8<10/3$ and $(10/3)^{2/5}<13/8$.
+Replace $r_d$ in \eqref{ratio} by the common upper bound
+$13/17$. What remains to compare is
+$\sqrt{1+h^2}/(1-h)$ with $h=\sqrt{d/(4N)}$. This increases
+with $h$ for $0<h<1$, since the numerator increases and the
+denominator decreases. Thus for $N\ge28$ the worst bound
+comes from $d=5$ and $N=28$. We obtain
+\[
+ \frac{13}{17}\frac{\sqrt{28+5/4}}{\sqrt{28}-\sqrt5/2}
+ <\frac{13}{17}\frac{541}{417}<1 .
+\]
+Here $\sqrt{28}>5.29$, $\sqrt5/2<1.12$ and
+$\sqrt{28+5/4}<5.41$, all by squaring.
+This excludes every $N\ge28$.
+
+\subsection*{The exceptional level}
+For $2\le N\le27$ use \eqref{rec} through $k=26$, subtracting
+$S_d(k)$ from each $p_d(k)$ to get $S_d(k+1)$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$d$ & $N$ with $S_d(N)\le1$ & $S_d(N)$ there & Minimum elsewhere\\
+\midrule
+4 & 17 & $-31$ & 7\\
+5 & none & \textemdash & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is the change of sign in dimension four. The horizontal
+line marks $S_4=1$. Each dot represents one integer energy.
+\begin{center}
+\begin{tikzpicture}[x=.375cm,y=.014cm]
+\draw[black!35] (1.6,1)--(27.4,1);
+\foreach \k/\s in {2/7,3/17,4/15,5/9,6/39,7/57,8/7,9/17,10/87,11/57,12/39,13/57,14/55,15/137,16/55,17/-31,18/175,19/137,20/23,21/121,22/135,23/153,24/39,25/57,26/191,27/145}{
+ \draw[accent!65] (\k,1)--(\k,\s);
+ \fill[accent] (\k,\s) circle (1.75pt);}
+\foreach \k in {2,7,12,17,22,27}{\node[below,font=\small] at (\k,-38){$\k$};}
+\node[left,font=\small] at (1,1){$1$};
+\node[left,font=\small] at (1,166){$S_4(N)$};
+\node[right,font=\small] at (27.6,-38){$N$};
+\end{tikzpicture}
+\end{center}
+The downward stroke at 17 has a simple explanation.
+There are only 24 representations of 16 by four squares.
+Eight have one nonzero coordinate, and sixteen have all four
+coordinates of modulus two. Thus the recurrence gives
+$S_4(17)=24-55$. It is the small shell immediately \emph{before}
+17 that causes the trouble.
+
+At 17 the first index in the odd sector is 657. Doubling it
+gives 1,314, just large enough to be of no use. In the full
+spectrum $\sum_{k=0}^{16} p_4(k)=1281$. The cutoff
+estimate gives
+\[
+ \nu(u)\le\frac{32\pi^2\,18^2}{j^4}<520<1282=n_4(17).
+\]
+This completes the proof. In dimension one the answer changes.
+The eigenvalue $k^2$ for $k\ge1$ has first index $2k$, and $\cos(kx)$
+has exactly $2k$ nodal domains.
+
+\paragraph{Reproduction.} Run \texttt{python -B verify.py} with the Python
+standard library. The calculation uses the recurrence through 26
+(through 32 for the example in dimension five),
+rational partial sums for the Bessel functions and rational upper
+bounds in the last comparison.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\item[]\textit{Where an arXiv version is listed, numbered references follow that version.}
+\bibitem{two} C. L\'ena, Courant-sharp eigenvalues of a two-dimensional
+torus, \emph{C. R. Math.} \textbf{353} (2015), 535--539.
+\doi{10.1016/j.crma.2015.03.014}. \arxiv{1501.02558v2}.
+\bibitem{three} C. L\'ena, Courant-sharp eigenvalues of the three-dimensional
+square torus, \emph{Proc. Amer. Math. Soc.} \textbf{144} (2016), 3949--3958.
+\doi{10.1090/proc/13148}. \arxiv{1511.04199v1}.
+\bibitem{maier} R. S. Maier, Nonlinear differential equations satisfied by
+certain classical modular forms,
+\emph{Manuscripta Math.} \textbf{134} (2011), 1--42.
+\doi{10.1007/s00229-010-0378-9}. \href{https://arxiv.org/pdf/0807.1081v5\#page=15}{arXiv:0807.1081v5}.
+\end{thebibliography}
+\end{document}
